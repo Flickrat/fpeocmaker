@@ -1,0 +1,40 @@
+workflows:
+  ios-appstore:
+    name: iOS App Store Release (fpe.ocmaker)
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: fpe.ocmaker
+      vars:
+        APP_STORE_CONNECT_ISSUER_ID: a7d89521-a1b7-417e-8467-f02b8f9177c7
+        APP_STORE_CONNECT_KEY_IDENTIFIER: 5XV75V7836
+        BUNDLE_ID: fpe.ocmaker
+    scripts:
+      - name: Get Flutter packages
+        script: flutter pub get
+      - name: Install CocoaPods
+        script: |
+          cd ios
+          pod install
+      - name: Set up code signing settings on Xcode project
+        script: xcode-project use-profiles
+      - name: Build obfuscated IPA
+        script: |
+          flutter build ipa --release \
+            --obfuscate \
+            --split-debug-info=build/symbols \
+            --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - build/symbols/*
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        submit_to_app_store: false
