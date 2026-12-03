@@ -12,7 +12,7 @@ class AdService {
 
   // CAS ID matches your iOS bundle ID (`fpe.ocmaker`) or App Store ID (`6841668440`) in https://cas.ai
   static const String appStoreId = '6841668440';
-  static const String _iosCasId = 'fpe.ocmaker';
+  static const String _iosCasId = '6841668440';
   static const String _androidCasId = 'fpe.ocmaker';
   static const String _unlockedTemplatesKey = 'unlocked_templates_v1';
   static const String _unlockedStickersKey = 'unlocked_stickers_v1';
